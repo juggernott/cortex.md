@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cortex.md — Share memory across AI assistants</title>
+<meta name="description" content="Keep current decisions in private GitHub Markdown files. Try a two-assistant handoff and generate your Cortex prompt.">
+<style>
+button:disabled{opacity:.5;cursor:default}
+*{box-sizing:border-box}body{margin:auto;max-width:1250px;padding:0 5%;background:#f6f5ee;color:#172d28;font:17px/1.55 system-ui,sans-serif}nav,footer,.line{display:flex;align-items:center;justify-content:space-between;gap:12px}nav{padding:24px 0;border-bottom:1px solid #c8cec4}strong{font-size:23px;letter-spacing:-1px}a{color:inherit;text-underline-offset:4px}nav a,small,.tag,footer,code{font:13px/1.55 ui-monospace,monospace}.tag{letter-spacing:1px;text-transform:uppercase;font-weight:bold}.mark{display:inline-block;vertical-align:middle;width:25px;height:25px;border:6px double;border-radius:50%;box-shadow:7px 0 #7db796;margin-right:14px}main,#setup{display:grid;grid-template-columns:1fr 1fr;gap:7%;align-items:center;padding:8% 0}h1,h2{font-weight:550;letter-spacing:-.065em;line-height:1.01;margin:20px 0}h1{font-size:clamp(52px,6vw,85px)}h2{font-size:clamp(35px,4vw,53px)}p,li{color:#425751;max-width:47ch}button,.cta{display:inline-block;background:#183d33;color:white;text-decoration:none;border:0;border-radius:8px;font:600 15px system-ui;padding:14px 19px;cursor:pointer}.cta{margin-top:14px}button:hover,.cta:hover{filter:brightness(1.18)}article{background:#15382f;color:#edf8ec;border-radius:20px;padding:7%;box-shadow:0 13px 0 #dee5d9}article p{color:#eef6ea;margin:6px 0}article small,article .tag{color:#afe8c0}article button{background:#b9efad;color:#17372e}.note{margin:22px 0;background:#234a40;border:1px solid #547265;border-radius:10px;padding:16px}.row{padding:14px 0;border-bottom:1px solid #436258}.row:last-of-type{border:0}#msg{display:block;min-height:64px;margin-top:16px}#setup{border-block:1px solid #c8cec4;align-items:start}li{padding:5px 0}ol{padding-left:20px}label{display:block;font-weight:600}input,textarea{display:block;width:100%;border:1px solid #a6b4a9;background:#fffefa;color:inherit;border-radius:8px;padding:13px;font:15px/1.5 monospace;margin:9px 0 16px}textarea{height:195px}footer{padding:28px 0 50px}#status{font:13px system-ui}
+@media(max-width:780px){main,#setup{grid-template-columns:1fr;gap:36px;padding:45px 0}nav a,footer{font-size:12px}article{padding:23px}h1{font-size:55px}footer{flex-wrap:wrap}}
+</style>
+<nav><strong><i class="mark"></i>Cortex.md</strong><a href="https://github.com/juggernott/cortex.md">GitHub ↗</a></nav>
+<main><section><div class="tag">Open source · Markdown · GitHub</div>
+<h1>Tell one AI.<br>Pick up with<br>another.</h1>
+<p>Keep decisions in a private GitHub repository. Ask any connected assistant to fetch the latest version before it gets to work.</p>
+<a class="cta" href="#setup">Get your setup prompt ↓</a></section>
+<article><div class="line"><span class="tag">Interactive demo</span><small>Sample data only</small></div>
+<div class="note"><small>topics/launch.md · <span id="rev">v1</span></small><p>Demo day is <b id="day">Tuesday</b>.</p></div>
+<div class="row line"><span>Assistant A</span><small id="a">Tuesday · v1</small></div>
+<div class="row line"><span>Assistant B</span><small id="b">Tuesday · v1</small></div>
+<small id="msg" aria-live="polite">Both assistants read the same file. Now move demo day to Friday.</small>
+<button id="step">Change the day in A →</button></article></main>
+<section id="setup"><div><div class="tag">Quick start</div><h2>Bring your own repo.</h2>
+<ol><li><a href="https://github.com/new?name=brain&amp;visibility=private" target="_blank" rel="noopener">Create a private GitHub repo</a> called <code>brain</code>. Enable a README and check that it's private.</li><li>Grant each trusted assistant access to this repository. Allow writes only where needed.</li><li>Copy the prompt into each assistant’s instructions. Try “Remember in launch that demo day is Tuesday.” Then ask another tool to “Sync my brain on launch.”</li></ol>
+<p>Sync happens on request. Tools with read-only access can only suggest edits. Git retains earlier versions, so keep secrets out.</p></div>
+<div><label for="repo">Private GitHub repository</label><input id="repo" placeholder="username/brain" autocomplete="off" spellcheck="false"><small>Generated in this browser. No token or sign-in needed here.</small>
+<textarea aria-label="Setup prompt" id="prompt" readonly></textarea><div class="line"><button id="copy">Copy prompt</button><span role="status" id="status"></span></div></div></section>
+<footer><span>Cortex.md · MIT license</span><a href="https://github.com/juggernott/cortex.md/issues">Report a problem ↗</a></footer>
+<script src="app.js"></script></html>

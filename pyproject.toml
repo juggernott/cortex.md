@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cortex-md-github"
+version = "0.1.0"
+description = "On-demand shared Markdown memory for AI assistants using private GitHub repositories"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {file = "LICENSE"}
+dependencies = []
+
+[project.scripts]
+cortex-md = "cortex:main_cli"
+
+[tool.setuptools]
+py-modules = ["cortex"]
