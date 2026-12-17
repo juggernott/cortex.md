@@ -21,6 +21,8 @@ Sync works on demand with compatible assistants that can read current GitHub fil
 
 The CLI checks versions. Prompt-only use relies on the client supporting and following the same rules.
 
+**Try this with two assistants.** Use the synthetic launch date below, then [report which clients picked up the correction](https://github.com/juggernott/cortex.md/issues/new?template=first-run.md). Please omit private notes and repository names. If it worked for you, star the repo so other people can find it.
+
 ## Start in GitHub
 
 1. Create a **private**, non-fork repository called `brain` with a README. Or use `gh repo create brain --private --add-readme` after signing into the GitHub CLI.
