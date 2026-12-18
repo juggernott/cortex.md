@@ -2,11 +2,37 @@
 
 [Try the interactive handoff and generate a setup prompt](https://cortex-memory.kangst3r.chatgpt.site) · [Copy the instructions](PROMPT.md) · [Contribute](CONTRIBUTING.md)
 
-**Set up Cortex once. Every AI knows you.**
+**Switch AI assistants without starting over.**
 
-An open-source, GitHub-powered second brain that keeps your memories, preferences and projects in sync across AI assistants.
+Cortex keeps your decisions, working style and repeatable workflows in plain Markdown. Open the same folder locally or sync on demand through a private GitHub repository. A new assistant can pick up your work when you give it access and ask it to read the guide.
 
-Sync works on demand with compatible assistants that can read current GitHub files. Each topic lives in one Markdown file. The public toolkit contains only code, documentation and synthetic tests. Personal notes live in a separate private repository.
+## Try a full handoff
+
+[Download Cortex Starter](https://cortex-memory.kangst3r.chatgpt.site/Cortex-Starter.zip) and extract the [starter folder](starter/) to a private location outside the toolkit. No terminal or account is needed for the local exercise.
+
+1. Open that copy in a file-aware assistant. Ask it to read `AGENTS.md` and draft the workshop invitation.
+2. In `topics/project-launch.md`, change Tuesday to Friday. Save the file.
+3. Open the same folder in another assistant. Ask it to read `AGENTS.md`, draft the invitation and check launch readiness. Keep the new day out of your prompt.
+
+Did it use **Friday**, ask people to **reply**, and flag the **missing venue**? [Report your result](https://github.com/juggernott/cortex.md/issues/new?template=first-run.md). Use fictional data only.
+
+### Make it yours
+
+[Describe your work in one voice note](starter/README.md#make-it-yours) to your trusted assistant. Review the proposed files before saving them. Keep the raw recording and transcript out of Git.
+
+| File | What goes there |
+| --- | --- |
+| [AGENTS.md](starter/AGENTS.md) | A map of which files each task needs. CLAUDE.md and GEMINI.md point here. |
+| [profile.md](starter/topics/profile.md) | Audience, voice and a sample sentence |
+| [project-launch.md](starter/topics/project-launch.md) | A decision, constraints and a finish line |
+| [skill-announce.md](starter/topics/skill-announce.md) | A reusable drafting method without a hardcoded date |
+| [goal-review.md](starter/topics/goal-review.md) | What to check on request and when to stop |
+
+From a source checkout, `python init_hq.py ../my-brain` copies the same starter to a new folder. It refuses existing destinations and paths inside the toolkit. It makes no network calls.
+
+For GitHub, put the **contents** of your reviewed copy at the root of a separate private, non-fork repo. Keep any existing instructions and merge changes manually. The CLI syncs topic files only. Maintain the map and client pointers separately. Never put personal material in this public project. A local copy needs an explicit refresh when the remote changes. Tool connections, permissions and scheduled jobs stay with each provider.
+
+Inspired by [Brooke’s walkthrough of a portable Markdown workspace](https://youtu.be/XIHPLUnHLWQ?t=631).
 
 [![Check handoffs](https://github.com/juggernott/cortex.md/actions/workflows/test.yml/badge.svg)](https://github.com/juggernott/cortex.md/actions/workflows/test.yml) · [MIT license](LICENSE)
 
