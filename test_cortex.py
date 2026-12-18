@@ -68,6 +68,17 @@ class Handoff(unittest.TestCase):
                 cortex.save(self.root, "launch", "new", note, "demo")
         self.assertEqual({}, self.files)
 
+    def test_oversized_unicode_edit_keeps_note(self):
+        cortex.save(self.root, "plan", "new", "周五 🚀", "demo")
+        _, version, body = cortex.read(self.root, "plan")
+        self.assertTrue(body.endswith("\n\n周五 🚀\n"), body)
+        note = "星" * 5500
+        self.assertLess(len(note), 16384)
+        self.assertGreater(len(note.encode()), 16384)
+        with self.assertRaisesRegex(ValueError, "Split long notes"):
+            cortex.save(self.root, "plan", version, note, "demo")
+        self.assertEqual((version, body), cortex.read(self.root, "plan")[1:])
+
     def test_create_collision(self):
         cortex.save(self.root, "plan", "new", "Plan A", "demo")
         with self.assertRaises(ValueError):
